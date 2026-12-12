@@ -1,0 +1,39 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: nose-test
+spec:
+  steps:
+    - name: nose-task
+      image: python:3.9
+      script: |
+        #!/bin/sh
+        pip install nose
+        nosetests -v
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: jest-test
+spec:
+  steps:
+    - name: jest-task
+      image: node:18
+      script: |
+        #!/bin/sh
+        npm install
+        npm test
+        npx jest test
+---
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: cleanup
+spec:
+  steps:
+    - name: cleanup-task
+      image: alpine:3.18
+      script: |
+        #!/bin/sh
+        echo "Cleaning up workspace"
+        rm -rf /workspace/*
